@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYC 餐厅卫生检查数据 · 数据集说明</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2937; --ink2:#374151; --muted:#6b7280; --line:#e5e7eb;
+    --bg:#faf9f6; --card:#ffffff; --accent:#9a3412; --accent2:#b45309;
+    --m1:#0e7490; --m2:#7c3aed; --m3:#b45309; --m4:#047857;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 80px}
+  header.top{padding:56px 0 28px;border-bottom:3px double var(--line)}
+  header.top .sub{font-size:16px;color:var(--accent);font-weight:600;margin-bottom:18px}
+  header.top h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:32px;
+    line-height:1.35;margin:0 0 12px;color:var(--ink)}
+  header.top .desc{color:var(--muted);font-size:14px;max-width:780px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 26px;margin:28px 0 40px;box-shadow:0 4px 18px rgba(0,0,0,.03)}
+  .toc h2{font-size:15px;margin:0 0 12px;letter-spacing:.5px;color:var(--ink)}
+  .toc ol{margin:0;padding-left:22px}
+  .toc li{margin:5px 0;font-size:13.5px}
+  .toc a{color:var(--ink2);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  section.part{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:30px 34px;margin:0 0 30px;box-shadow:0 6px 24px rgba(0,0,0,.035)}
+  section.part>h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:23px;
+    margin:0 0 20px;line-height:1.4;color:var(--ink)}
+  section.part>h3{font-size:16px;margin:26px 0 10px;color:var(--accent);font-weight:700}
+  section.part p{margin:9px 0}
+  b,strong{font-weight:700;color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+  .href{color:#1d4ed8;text-decoration:none;word-break:break-all}
+  .href:hover{text-decoration:underline}
+  .callout{background:#f0f9ff;border:1px solid #bae6fd;border-left:4px solid #0284c7;
+    border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px;color:#0c4a6e}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+  .step{background:#fcfcfb;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .step .n{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;
+    background:var(--accent);color:#fff;border-radius:50%;font-size:13px;font-weight:700;margin-right:8px}
+  .step b{font-size:14px}
+  .step p{margin:6px 0 0 32px;font-size:13.5px;color:var(--ink2)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .kpi{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 10px;text-align:center}
+  .kpi .v{font-family:"Inter",sans-serif;font-size:22px;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi .l{font-size:12px;color:#9a3412;margin-top:4px}
+  .facts{margin:14px 0}
+  .fact{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;
+    border-bottom:1px dashed var(--line);font-size:14px}
+  .fact:last-child{border-bottom:none}
+  .fact .k{font-weight:700;color:var(--accent2)}
+  .bars{margin:16px 0 6px}
+  .bar{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+  .bar .track{background:#f3f4f6;border-radius:5px;height:14px;overflow:hidden}
+  .bar .fill{height:100%;background:linear-gradient(90deg,#fdba74,#ea580c);border-radius:5px}
+  .bar .pct{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .tablewrap{overflow-x:auto;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f9fafb;font-weight:700;color:var(--ink);white-space:nowrap}
+  tbody tr:nth-child(even){background:#fdfdfc}
+  td:first-child{font-weight:600;color:var(--accent);white-space:nowrap}
+  td:nth-child(2){white-space:nowrap}
+  .type{display:inline-block;background:#f3f4f6;border-radius:4px;padding:1px 7px;
+    font-size:12px;color:var(--muted);white-space:nowrap}
+  .linkbox{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;
+    padding:18px 20px;margin:16px 0}
+  .linkbox .t{font-weight:700;color:#92400e;margin-bottom:8px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    border-radius:8px;padding:9px 20px;font-size:14px;font-weight:600}
+  .btn:hover{background:#7c2d12}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding-top:22px;
+    color:var(--muted);font-size:13px;text-align:center}
+  @media print{body{background:#fff;font-size:12px}section.part{box-shadow:none;break-inside:avoid}
+    .toc{box-shadow:none}header.top{padding-top:10px}.steps,.kpis{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="sub">数据分析小组内部交流材料 · 数据集说明</div>
+  <h1>纽约市餐厅卫生检查数据<br>来源、清洗与字段说明</h1>
+  <p class="desc">本文档说明本项目所用数据的来源链路、清洗流程与最终数据规模，并逐字段列出 <span class="num">19</span> 个保留字段的含义、内容与类型，供组员在解读图表时统一口径。全文数值均基于本地数据集 <span class="num">restaurant.xlsx</span> 实测。</p>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">一、数据来源</a></li>
+    <li><a href="#s2">二、数据清洗</a></li>
+    <li><a href="#s3">三、数据概况与字段说明</a></li>
+    <li><a href="#s4">四、数据链接</a></li>
+  </ol>
+</nav>
+
+<section class="part" id="s1">
+  <h2>一、数据来源</h2>
+  <p>本研究使用的原始数据为 <b>DOHMH New York City Restaurant Inspection Results</b>（纽约市餐厅卫生检查结果），由纽约市健康与心理卫生局（New York City Department of Health and Mental Hygiene, DOHMH）在执法过程中产生：卫生检查员按《纽约市卫生法典》对全市持证餐饮场所逐项现场检查，记录违规条款、扣分、评级与处置结果，录入内部业务系统后由纽约市政府通过 NYC Open Data 平台（data.cityofnewyork.us）以 CSV 形式向社会开放，采用 <b>CC0 公有领域许可</b>，可自由下载、二次使用。</p>
+  <p>Kaggle 上的同名数据集即为该政府开放文件的镜像版（<a class="href" href="https://www.kaggle.com/code/babatundezenith/data-cleaning-on-nyc-restaurant-inspection-data" target="_blank" rel="noopener">https://www.kaggle.com/code/babatundezenith/data-cleaning-on-nyc-restaurant-inspection-data</a>），本研究下载的数据即由此获得，属于<b>官方行政记录型二手数据</b>。</p>
+  <div class="callout">
+    <b>来源链路：</b>DOHMH 执法记录 → NYC Open Data 开放 CSV（CC0）→ Kaggle 镜像数据集与清洗 Notebook → 本项目本地 CSV 与 <span class="num">restaurant.xlsx</span>。表述时应说明是"经 Kaggle 镜像获得的官方开放数据"，而不是直接从 NYC Open Data 下载。
+  </div>
+</section>
+
+<section class="part" id="s2">
+  <h2>二、数据清洗</h2>
+  <p>基于本项目的分析目标，对原始 CSV 数据开展多环节预处理工作，主要流程如下：</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>字段筛选</b><p>剔除对本次分析价值较低、存在大量冗余的字段，保留开展探索性分析、可视化建模需要的核心变量，缩减数据集维度。</p></div>
+    <div class="step"><span class="n">2</span><b>时间范围过滤</b><p>过滤掉早期收录不稳定、统计口径存在差异的历史记录，选取时间口径统一的时间区间作为研究样本。</p></div>
+    <div class="step"><span class="n">3</span><b>缺失值处理</b><p>针对评分等关键字段的少量缺失，结合业务含义做填充处理，避免直接删除样本带来样本损失；部分字段缺失随字段删除直接消除。</p></div>
+    <div class="step"><span class="n">4</span><b>数据格式标准化</b><p>统一各个字段的数据类型，对日期、编号、邮编、数值字段做格式转换与解析，修正文本编码问题，保证后续绘图、分组聚合运算可以正常执行。</p></div>
+    <div class="step"><span class="n">5</span><b>重复记录校验</b><p>识别校验重复记录，区分真实业务重复记录和数据错误重复，依据业务逻辑处理异常重复条目。</p></div>
+    <div class="step"><span class="n">6</span><b>值域逻辑校验</b><p>对评分、经纬度、评级标签、关键违规标记做值域校验，过滤越界、不符合业务规则的脏数据，保证字段取值均符合官方业务定义。</p></div>
+  </div>
+  <p>经过字段筛选、时间过滤、缺失填充、格式标准化、重复校验与值域逻辑校验后，最终清洗完成的数据集规模如下：</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">103,412</div><div class="l">清洗后行数</div></div>
+    <div class="kpi"><div class="v">19</div><div class="l">保留字段数</div></div>
+    <div class="kpi"><div class="v">23,576</div><div class="l">餐厅主体数</div></div>
+    <div class="kpi"><div class="v">39,380</div><div class="l">检查事件数</div></div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><div class="k">样本规模</div><div>清洗后保留 <span class="num">103,412</span> 行 × <span class="num">19</span> 列，覆盖 <span class="num">23,576</span> 家餐厅，共 <span class="num">39,380</span> 次检查事件（按 CAMIS 与检查日期组合去重计），平均每次检查记录 <span class="num">2.63</span> 条违规。</div></div>
+    <div class="fact"><div class="k">时间范围</div><div>剔除早期收录不稳定、口径存在差异的历史记录后，研究样本时间窗为 <span class="num">2016-01-21</span> 至 <span class="num">2023-05-12</span>，时间口径统一，可支撑按年、按月的时序趋势分析。</div></div>
+    <div class="fact"><div class="k">类别规模</div><div>包含 <span class="num">87</span> 类菜系、<span class="num">78</span> 种违规条款代码、<span class="num">22</span> 种检查类型；菜系以美式、中餐、咖啡茶饮、披萨、意大利菜、墨西哥菜等为主。</div></div>
+    <div class="fact"><div class="k">结果分布</div><div>卫生评级以 A 级为主，约占 <span class="num">66.2%</span>；关键严重违规（Critical）约占 <span class="num">52.2%</span>；评分区间 <span class="num">0—157</span> 分，分布右偏。</div></div>
+    <div class="fact"><div class="k">空间分布</div><div>五个行政区的记录占比如图，与纽约餐饮业的实际空间集聚基本一致。</div></div>
+  </div>
+
+  <div class="bars">
+    <div class="bar"><span>Manhattan</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="pct">36.6%</span></div>
+    <div class="bar"><span>Brooklyn</span><span class="track"><span class="fill" style="width:73.5%"></span></span><span class="pct">26.9%</span></div>
+    <div class="bar"><span>Queens</span><span class="track"><span class="fill" style="width:65.0%"></span></span><span class="pct">23.8%</span></div>
+    <div class="bar"><span>Bronx</span><span class="track"><span class="fill" style="width:25.1%"></span></span><span class="pct">9.2%</span></div>
+    <div class="bar"><span>Staten Island</span><span class="track"><span class="fill" style="width:9.6%"></span></span><span class="pct">3.5%</span></div>
+  </div>
+</section>
+
+<section class="part" id="s3">
+  <h2>三、数据概况与字段说明</h2>
+  <p>清洗完成后的数据集共包含 <span class="num">19</span> 个字段，各字段含义、内容与数据类型如下表所示：</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>字段名</th><th>字段含义</th><th>内容说明与取值情况</th><th>数据类型</th></tr></thead>
+    <tbody>
+      <tr><td>CAMIS</td><td>餐厅唯一识别编号</td><td>每家餐饮门店独有的 ID，用来区分不同餐厅；可通过 CAMIS + INSPECTION DATE 组合去重，得到单次检查事件。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>DBA</td><td>餐厅营业名称</td><td>餐厅对外经营店名，存在同名餐厅，但 CAMIS 编号不同可以区分。</td><td><span class="type">文本</span></td></tr>
+      <tr><td>BORO</td><td>纽约五大行政区</td><td>取值为 Manhattan、Brooklyn、Queens、Bronx、Staten Island，用于按区域分组统计与区域对比可视化。</td><td><span class="type">分类文本</span></td></tr>
+      <tr><td>ZIPCODE</td><td>邮政编码</td><td>餐厅所在区域的纽约地区邮编。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>CUISINE DESCRIPTION</td><td>菜系类型</td><td>记录餐厅经营菜系，如 Chinese、American、Mexican、Italian、Coffee/Tea 等，可用于不同菜系卫生状况对比。</td><td><span class="type">分类文本</span></td></tr>
+      <tr><td>INSPECTION DATE</td><td>检查执行日期</td><td>卫生检查员上门开展检查的实际日期，清洗后全部为可解析日期格式，可提取年、月，做时间趋势分析。</td><td><span class="type">日期</span></td></tr>
+      <tr><td>VIOLATION CODE</td><td>违规代码</td><td>卫生违规项目编号，如 02B、04M，代表不同卫生问题。存在部分空值，空值记录依然保留违规描述文本。</td><td><span class="type">文本</span></td></tr>
+      <tr><td>VIOLATION DESCRIPTION</td><td>违规详细描述</td><td>文字描述该项卫生违规的具体问题，如热食品温度不达标、虫害滋生、解冻流程不规范等；当违规代码为空时，依靠该字段识别违规类型。</td><td><span class="type">文本</span></td></tr>
+      <tr><td>CRITICAL FLAG</td><td>是否属于关键严重违规</td><td>取值包括 Critical（关键严重违规，直接食品安全风险，如虫害、食物温度不达标）、Not Critical（非严重违规）、Not Applicable（本次检查无任何违规），是分组绘图的核心分类变量。</td><td><span class="type">分类文本</span></td></tr>
+      <tr><td>SCORE</td><td>检查扣分分数</td><td>数值型扣分，分数越高代表本次检查发现的卫生问题越严重，0 分代表未查出违规。部分原始缺失的停业/待评级记录已做填充，属于估算值，解读分数相关图表时需要注意。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>GRADE</td><td>官方卫生评级</td><td>官方检查结果等级：A 优秀、B 一般、C 较差；另有 N 新检查未评级、Z 重检待评估、P 待处理、Closed 门店被责令停业等业务状态。</td><td><span class="type">分类文本</span></td></tr>
+      <tr><td>INSPECTION TYPE</td><td>检查类型</td><td>区分检查业务场景，如常规周期检查、复查、发证前运营检查、复业检查等，可用于分析不同检查场景下的违规分布。</td><td><span class="type">分类文本</span></td></tr>
+      <tr><td>Latitude</td><td>纬度</td><td>餐厅 GPS 纬度坐标，全部落在纽约地理范围内，用于地图空间可视化。</td><td><span class="type">浮点型</span></td></tr>
+      <tr><td>Longitude</td><td>经度</td><td>餐厅 GPS 经度坐标，用于地图空间可视化。</td><td><span class="type">浮点型</span></td></tr>
+      <tr><td>Community Board</td><td>社区委员会编号</td><td>纽约本地行政社区编码，是更细粒度的区域划分单元。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>Council District</td><td>市议会选区编号</td><td>城市选区编码，用于细分地理单元。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>Census Tract</td><td>人口普查小区编码</td><td>美国人口普查的地理区块编号，可结合人口社会数据做拓展分析。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>BBL</td><td>地块编码</td><td>纽约城市不动产地块唯一编号，用于定位建筑物地块。</td><td><span class="type">整型</span></td></tr>
+      <tr><td>NTA</td><td>邻里分析区编码</td><td>Neighborhood Tabulation Area 邻里统计编码，用于小尺度空间聚合分析。</td><td><span class="type">文本</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <b>读表注意：</b>一行代表一条<b>违规记录</b>，而非一次检查；<span class="num">SCORE</span> 是整次检查的总扣分，会在同一次检查的多条违规行上重复。<span class="num">GRADE</span> 字段中 N / Z / P 为待评级状态、Closed 为停业处置，均不是卫生等级，统计评级构成时应单独处理。
+  </div>
+</section>
+
+<section class="part" id="s4">
+  <h2>四、数据链接</h2>
+  <p>清洗后的数据集已上传至金山文档，可通过下方链接查看或下载：</p>
+  <div class="linkbox">
+    <div class="t">【金山文档 | WPS 云文档】restaurant</div>
+    <p><a class="href" href="https://www.kdocs.cn/l/crdLgsg8AbBj" target="_blank" rel="noopener">https://www.kdocs.cn/l/crdLgsg8AbBj</a></p>
+    <a class="btn" href="https://www.kdocs.cn/l/crdLgsg8AbBj" target="_blank" rel="noopener">打开数据集</a>
+  </div>
+</section>
+
+<footer>NYC 餐厅卫生检查数据可视化分析 · 数据集说明 · 数据分析小组内部交流材料</footer>
+</div>
+</body>
+</html>

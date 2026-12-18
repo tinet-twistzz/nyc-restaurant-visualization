@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-1 高频违规玫瑰图</title>
+    <style>
+        body { background-color: #FFFBEB; margin: 0; padding: 40px; display: flex; justify-content: center; font-family: 'Inter', -apple-system, sans-serif; }
+        .dashboard-card { background: #FFFFFF; width: 100%; max-width: 1200px; border-radius: 24px; padding: 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04); border: 1px solid rgba(255, 255, 255, 0.8); display: flex; align-items: center; }
+        .chart-container { width: 55%; position: relative; }
+        .freq-legend {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            margin: -12px 32px 0 32px; padding: 6px 0 2px;
+            font-size: 12px; color: #6B7280; font-family: 'Inter', sans-serif;
+        }
+        .freq-legend-bar {
+            width: 160px; height: 8px; border-radius: 4px;
+            background: linear-gradient(90deg, #FDE68A, #FDA4AF, #F87171, #EF4444);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-card">
+        <div class="chart-container">
+            <div style="height:650px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../assets/plotly.min.js"></script>                <div id="de3423b0-4944-416e-89d0-5c2bd3bc00ce" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("de3423b0-4944-416e-89d0-5c2bd3bc00ce")) {                    Plotly.newPlot(                        "de3423b0-4944-416e-89d0-5c2bd3bc00ce",                        [{"customdata":{"dtype":"i2","bdata":"vQfDB9UHTQiGCPgJUhB\u002fEw0VHRgXGasaNB8QKutL","shape":"15, 1"},"hovertemplate":"\u8fdd\u89c4\u8bb0\u5f55: \u003cb\u003e%{customdata[0]:,}\u003c\u002fb\u003e \u6761\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":{"dtype":"i2","bdata":"vQfDB9UHTQiGCPgJUhB\u002fEw0VHRgXGasaNB8QKutL"},"colorscale":[[0.0,"#FDE68A"],[0.3,"#FDA4AF"],[0.7,"#F87171"],[1.0,"#EF4444"]],"line":{"color":"white","width":1.5},"showscale":false},"r":{"dtype":"f8","bdata":"VyXTGxRBRkDB7mkZs0lGQEcINyd8Y0ZAQTr0KYIMR0C6ozn6HltHQEoHPqo3QklAsUbz\u002fMsoUEDd0PqbaKlRQM8+4006WlJAz9R2WGGkU0BZpXkWMQlUQN4JGdgKqFRAu5tvBgpYVkAJYm7fNvFZQHA7YV4abWFA"},"showlegend":false,"theta":["06A","04M","09C","04H","08C","04A","04N","02B","02G","06C","10B","04L","06D","08A","10F"],"width":[0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85],"type":"barpolar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"title":{"font":{"family":"Playfair Display, serif","size":24,"color":"#1F2937"},"text":"\u8fdd\u89c4\u884c\u4e3a\u53d1\u751f\u9891\u6b21\u5206\u5e03","x":0.5,"xanchor":"center","y":0.95},"polar":{"radialaxis":{"visible":false,"showticklabels":false},"angularaxis":{"tickfont":{"size":14,"family":"Inter","color":"#374151"},"gridcolor":"rgba(229, 231, 235, 0.5)","direction":"clockwise"},"bgcolor":"rgba(0,0,0,0)"},"margin":{"l":20,"r":20,"t":80,"b":20},"hoverlabel":{"font":{"family":"Inter","size":14,"color":"#1F2937"},"bgcolor":"white","bordercolor":"#E5E7EB"},"paper_bgcolor":"rgba(0,0,0,0)","height":650},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+            <div class="freq-legend">
+                <span>频次低</span>
+                <span class="freq-legend-bar"></span>
+                <span>频次高</span>
+            </div>
+        </div>
+        
+<div style="width: 45%; height: 620px; overflow-y: auto; padding-left: 20px; border-left: 1px solid #E5E7EB; font-family: 'Inter', sans-serif;">
+    <h3 style="font-size: 16px; color: #1F2937; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #F3F4F6;">Top 15 高频违规中英对照</h3>
+
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">10F</span>
+            <span style="font-weight: 600; color: #1F2937;">非食品接触面构造/维护不当</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">19,435 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Non-food contact surface improperly constructed. Unacceptable material used. Non-food contact surface or equipment improperly maintained and/or not properly sealed, raised, spaced or movable to allow accessibility for cleaning on all sides, above and underneath the unit.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">08A</span>
+            <span style="font-weight: 600; color: #1F2937;">设施未防虫防鼠</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">10,768 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Facility not vermin proof. Harborage or conditions conducive to attracting vermin to the premises and/or allowing vermin to exist.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">06D</span>
+            <span style="font-weight: 600; color: #1F2937;">食品接触面未妥善清洗/消毒</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">7,988 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Food contact surface not properly washed, rinsed and sanitized after each use and following any activity when contamination may have occurred.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">04L</span>
+            <span style="font-weight: 600; color: #1F2937;">发现老鼠/活体老鼠痕迹</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">6,827 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Evidence of mice or live mice present in facility's food and/or non-food areas.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">10B</span>
+            <span style="font-weight: 600; color: #1F2937;">防回流装置缺失/排污故障</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">6,423 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Anti-siphonage or back-flow prevention device not provided where required; equipment or floor not properly drained; sewage disposal system in disrepair or not functioning properly.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">06C</span>
+            <span style="font-weight: 600; color: #1F2937;">食品/设备未防交叉污染</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">6,173 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Food, supplies, or equipment not protected from potential source of contamination during storage, preparation, transportation, display, service or from customer’s refillable, reusable container.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">02G</span>
+            <span style="font-weight: 600; color: #1F2937;">冷藏食品温度不达标</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">5,389 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Cold TCS food item held above 41 °F; smoked or processed fish held above 38 °F; intact raw eggs held above 45 °F.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">02B</span>
+            <span style="font-weight: 600; color: #1F2937;">热藏食品温度不达标</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">4,991 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Hot TCS food item not held at or above 140 °F.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">04N</span>
+            <span style="font-weight: 600; color: #1F2937;">发现污蝇/苍蝇</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">4,178 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Filth flies or food/refuse/sewage-associated (FRSA) flies present in facility’s food and/or non-food areas.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">04A</span>
+            <span style="font-weight: 600; color: #1F2937;">经理未持有食品保护证书</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">2,552 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Food Protection Certificate (FPC) not held by manager or supervisor of food operations.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">08C</span>
+            <span style="font-weight: 600; color: #1F2937;">农药/诱饵站使用不当</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">2,182 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Pesticide not properly labeled or used by unlicensed individual. Pesticide, other toxic chemical improperly used/stored.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">04H</span>
+            <span style="font-weight: 600; color: #1F2937;">食品变质/交叉污染未丢弃</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">2,125 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Raw, cooked or prepared food is adulterated, contaminated, cross-contaminated, or not discarded in accordance with HACCP plan.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">09C</span>
+            <span style="font-weight: 600; color: #1F2937;">接触面材质不易清洁</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">2,005 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Design, construction, materials used or maintenance of food contact surface improper. Surface not easily cleanable, sanitized and maintained.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">04M</span>
+            <span style="font-weight: 600; color: #1F2937;">发现活体蟑螂</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">1,987 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Live roaches present in facility's food and/or non-food areas.
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; margin-bottom: 4px; align-items: baseline;">
+            <span style="display: inline-block; width: 45px; font-weight: bold; color: #EF4444; font-size: 15px; flex-shrink: 0;">06A</span>
+            <span style="font-weight: 600; color: #1F2937;">个人卫生不足</span>
+            <span style="margin-left: auto; font-weight: bold; color: #64748B; font-size: 14px;">1,981 条</span>
+        </div>
+        <div style="color: #6B7280; font-size: 12px; padding-left: 45px; text-align: justify; word-break: break-word;">
+            Personal cleanliness is inadequate. Outer garment soiled with possible contaminant. Effective hair restraint not worn where required.
+        </div>
+    </div>
+    </div>
+    </div>
+</body>
+</html>

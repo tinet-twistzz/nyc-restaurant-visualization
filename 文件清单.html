@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目全部文件 · 在线清单</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2937;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--bg:#faf9f6;--card:#fff;--accent:#9a3412}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
+header.top{padding:56px 0 28px;border-bottom:3px double var(--line)}
+.sub{font-size:16px;color:var(--accent);font-weight:600;margin-bottom:18px}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:32px;line-height:1.35;margin:0 0 12px}
+.desc{color:var(--muted);font-size:14px;max-width:780px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 26px;margin:28px 0 34px}
+.toc h2{font-size:15px;margin:0 0 10px}
+.toc a{color:var(--ink2);text-decoration:none;font-size:13.5px;margin-right:22px;line-height:2}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin:0 0 26px}
+h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:22px;margin:0 0 16px}
+h3{font-size:16px;margin:26px 0 10px;color:var(--accent)}
+p{margin:8px 0}
+b{font-weight:700;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.card{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:16px}
+.card .t{font-weight:700;color:#9a3412;font-size:15px;margin-bottom:6px}
+.card .d{font-size:12.5px;color:var(--muted);margin-bottom:12px;min-height:40px}
+.card a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:7px;padding:6px 14px;font-size:13px;font-weight:600}
+.card a:hover{background:#7c2d12}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb;font-weight:700}
+td.k{font-weight:600;white-space:nowrap}
+td.path{color:var(--muted);font-family:ui-monospace,monospace;font-size:12px}
+.href{color:#1d4ed8;text-decoration:none;white-space:nowrap}
+.href:hover{text-decoration:underline}
+.note{background:#f0f9ff;border:1px solid #bae6fd;border-left:4px solid #0284c7;border-radius:8px;padding:13px 16px;margin:14px 0;font-size:13.5px;color:#0c4a6e}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:var(--muted);font-size:13px;text-align:center}
+@media print{body{background:#fff}section.part{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="sub">NYC 餐厅卫生检查数据可视化 · 项目文件总览</div>
+  <h1>全部文件在线清单</h1>
+  <p class="desc">本页汇总项目中的全部 <span class="num">38</span> 个文件。所有文件与本页在同一站点内，点开即可查看或下载，<b>不需要下载 zip 压缩包</b>。共 3 份核心文档、16 张图表页面、16 个绘图脚本、2 个数据文件和 1 个脚本资源。</p>
+</header>
+<nav class="toc">
+  <h2>快速跳转</h2>
+  <a href="#docs">核心文档</a><a href="#pages">图表页面</a><a href="#scripts">绘图脚本</a><a href="#data">数据与资源</a>
+</nav>
+
+<section class="part" id="docs">
+  <h2>一、核心文档</h2>
+  <div class="cards"><div class="card"><div class="t">16 张图表首页</div><div class="d">导航页，点卡片进入每张交互图</div><a href="index.html" target="_blank" rel="noopener">打开</a></div>
+<div class="card"><div class="t">数据集说明</div><div class="d">数据来源、清洗流程、19 个字段</div><a href="数据集说明.html" target="_blank" rel="noopener">打开</a></div>
+<div class="card"><div class="t">图表内容解读</div><div class="d">16 张图逐张五模块解读</div><a href="图表内容解读.html" target="_blank" rel="noopener">打开</a></div></div>
+  <div class="note">每张图页面里都带有交互（悬停、切换、3D 旋转），需要用浏览器打开，不要用 Office 或 PDF 阅读器。</div>
+</section>
+
+<section class="part" id="pages">
+  <h2>二、图表页面（16 张）</h2>
+  <p>每张图一个独立网页，标题与首页导航一致。</p>
+  <table><thead><tr><th>编号</th><th>链接</th><th>文件路径</th></tr></thead><tbody><tr><td class="k">历年评级分布与变化</td><td><a class="href" href="page/1-1.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/1-1.html</td></tr>
+<tr><td class="k">整体卫生得分分布特征</td><td><a class="href" href="page/1-2.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/1-2.html</td></tr>
+<tr><td class="k">不同检查类型的得分差异</td><td><a class="href" href="page/1-3.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/1-3.html</td></tr>
+<tr><td class="k">各行政区卫生得分差异</td><td><a class="href" href="page/2-1.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/2-1.html</td></tr>
+<tr><td class="k">高风险餐厅地理空间分布</td><td><a class="href" href="page/2-2.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/2-2.html</td></tr>
+<tr><td class="k">全市卫生得分历年趋势</td><td><a class="href" href="page/3-1.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/3-1.html</td></tr>
+<tr><td class="k">卫生得分的月度与季节规律</td><td><a class="href" href="page/3-2.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/3-2.html</td></tr>
+<tr><td class="k">各行政区时序演变对比</td><td><a class="href" href="page/3-3.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/3-3.html</td></tr>
+<tr><td class="k">违规行为发生频次分布</td><td><a class="href" href="page/4-1.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/4-1.html</td></tr>
+<tr><td class="k">违规行为与关停关联</td><td><a class="href" href="page/4-2.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/4-2.html</td></tr>
+<tr><td class="k">各菜系卫生评级构成对比</td><td><a class="href" href="page/5-1.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/5-1.html</td></tr>
+<tr><td class="k">菜系内部得分稳定性差异</td><td><a class="href" href="page/5-2.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/5-2.html</td></tr>
+<tr><td class="k">不同行政区下的菜系差异</td><td><a class="href" href="page/5-3.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/5-3.html</td></tr>
+<tr><td class="k">多次受检餐厅评级流转</td><td><a class="href" href="page/6-1.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/6-1.html</td></tr>
+<tr><td class="k">初检与复查整改效果对比</td><td><a class="href" href="page/6-2.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/6-2.html</td></tr>
+<tr><td class="k">整改周期与得分改善关联</td><td><a class="href" href="page/6-3.html" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">page/6-3.html</td></tr></tbody></table>
+</section>
+
+<section class="part" id="scripts">
+  <h2>三、绘图脚本（16 个 Python 文件）</h2>
+  <p>在线打开可直接看到源码，方便核对计算逻辑；如需保存，在浏览器里另存为即可。</p>
+  <table><thead><tr><th>编号</th><th>链接</th><th>文件路径</th></tr></thead><tbody><tr><td class="k">历年评级分布与变化</td><td><a class="href" href="python_script/1-1.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/1-1.py</td></tr>
+<tr><td class="k">整体卫生得分分布特征</td><td><a class="href" href="python_script/1-2.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/1-2.py</td></tr>
+<tr><td class="k">不同检查类型的得分差异</td><td><a class="href" href="python_script/1-3.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/1-3.py</td></tr>
+<tr><td class="k">各行政区卫生得分差异</td><td><a class="href" href="python_script/2-1.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/2-1.py</td></tr>
+<tr><td class="k">高风险餐厅地理空间分布</td><td><a class="href" href="python_script/2-2.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/2-2.py</td></tr>
+<tr><td class="k">全市卫生得分历年趋势</td><td><a class="href" href="python_script/3-1.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/3-1.py</td></tr>
+<tr><td class="k">卫生得分的月度与季节规律</td><td><a class="href" href="python_script/3-2.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/3-2.py</td></tr>
+<tr><td class="k">各行政区时序演变对比</td><td><a class="href" href="python_script/3-3.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/3-3.py</td></tr>
+<tr><td class="k">违规行为发生频次分布</td><td><a class="href" href="python_script/4-1.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/4-1.py</td></tr>
+<tr><td class="k">违规行为与关停关联</td><td><a class="href" href="python_script/4-2.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/4-2.py</td></tr>
+<tr><td class="k">各菜系卫生评级构成对比</td><td><a class="href" href="python_script/5-1.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/5-1.py</td></tr>
+<tr><td class="k">菜系内部得分稳定性差异</td><td><a class="href" href="python_script/5-2.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/5-2.py</td></tr>
+<tr><td class="k">不同行政区下的菜系差异</td><td><a class="href" href="python_script/5-3.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/5-3.py</td></tr>
+<tr><td class="k">多次受检餐厅评级流转</td><td><a class="href" href="python_script/6-1.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/6-1.py</td></tr>
+<tr><td class="k">初检与复查整改效果对比</td><td><a class="href" href="python_script/6-2.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/6-2.py</td></tr>
+<tr><td class="k">整改周期与得分改善关联</td><td><a class="href" href="python_script/6-3.py" target="_blank" rel="noopener">在新窗口打开</a></td><td class="path">python_script/6-3.py</td></tr></tbody></table>
+</section>
+
+<section class="part" id="data">
+  <h2>四、数据文件与脚本资源</h2>
+  <p><span class="num">restaurant.xlsx</span> 是本项目实际使用的清洗后数据；原始 CSV 体积较大，建议按需下载。</p>
+  <table><thead><tr><th>文件</th><th>说明</th><th>操作</th><th>文件路径</th></tr></thead><tbody><tr><td class="k">restaurant.xlsx</td><td>清洗后数据集，103,412 行 × 19 列（14 MB）</td><td><a class="href" href="data_source/restaurant.xlsx" target="_blank" rel="noopener">下载</a></td><td class="path">data_source/restaurant.xlsx</td></tr>
+<tr><td class="k">原始 CSV</td><td>Kaggle 镜像原文件（44 MB）</td><td><a class="href" href="data_source/(cleaned)NYC_restaurant_insp_result.csv" target="_blank" rel="noopener">下载</a></td><td class="path">data_source/(cleaned)...</td></tr>
+<tr><td class="k">plotly.min.js</td><td>图表渲染脚本（4.6 MB）</td><td><a class="href" href="assets/plotly.min.js" target="_blank" rel="noopener">打开</a></td><td class="path">assets/plotly.min.js</td></tr></tbody></table>
+  <div class="note">所有链接均为相对路径，在本站点内直接点击即可；下载大文件时请耐心等待。</div>
+</section>
+
+<footer>NYC 餐厅卫生检查数据可视化分析 · 项目文件在线清单 · 数据分析小组内部交流材料</footer>
+</div>
+</body>
+</html>
